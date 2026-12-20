@@ -32,7 +32,7 @@ export default function RootLayout({
       lang="en"
       className={`${ibmPlexSans.variable} ${ibmPlexMono.variable}`}
     >
-      <body className="min-h-screen bg-bg text-text font-sans antialiased">
+      <body className="flex min-h-screen flex-col bg-bg text-text font-sans antialiased">
         {children}
       </body>
     </html>

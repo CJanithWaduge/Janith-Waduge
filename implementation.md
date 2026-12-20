@@ -115,24 +115,24 @@ portfolio/
 
 > Build and verify all shared components **before** assembling individual pages.
 
-- [ ] **1.1 Brand Identity & Visual Primitives**
-  - [ ] `Logo` component (brand wordmark `<Name>.` with `#1D4ED8` accent period, linked to `/`)
-  - [ ] `Button` component (variants: `primary-pill`, `outline-pill`, `ghost`, `icon-circle`, optional trailing arrow `→`, loading/disabled state)
-  - [ ] `Badge` / `Pill` component (variants: `highlight-name`, `mono-meter`, `category-tag`, `published`, `draft`, `warning`, `slot`)
-  - [ ] `Panel` / `Card` component (flat `#FFFFFF` surface, `1px solid #D9DEE5`, `12px`/`16px` radius, zero heavy shadows)
-- [ ] **1.2 Interactive & Feedback Primitives**
-  - [ ] Form controls: `Input`, `Textarea`, `Select`, `ToggleSwitch`, `FormField` (label + inline error message)
-  - [ ] `FileDropzone` component (drag-and-drop preview area for profile image & project mockups)
-  - [ ] `Modal` / `ConfirmDialog` component (for safe deletes & slot warnings)
-  - [ ] `SlideOverDrawer` component (for Admin Create/Edit Project form)
-  - [ ] `Toast` notification banner (success, warning, error)
-  - [ ] `EmptyState` component (clean centered `#FFFFFF` panel with optional action button)
-- [ ] **1.3 Public Global Shell**
-  - [ ] **Top Navigation Bar (`Navbar`)**
-    - [ ] Desktop single-row header (`76px–84px`): Logo left, nav links center (`Home`, `Projects`, `About Me`, `Contact Me`) with active `#1D4ED8` bottom underline, `Let's Talk →` pill CTA right
-    - [ ] Mobile navigation drawer (`< 768px`) with clean toggle button, links, and pill CTA
-  - [ ] **Minimal Footer (`Footer`)**
-    - [ ] Top hairline divider (`#D9DEE5`), copyright & dynamic year, compact nav links, contact details, and global social icon row (X, GitHub, LinkedIn)
+- [x] **1.1 Brand Identity & Visual Primitives**
+  - [x] `Logo` component (brand wordmark `<Name>.` with `#1D4ED8` accent period, linked to `/`)
+  - [x] `Button` component (variants: `primary-pill`, `outline-pill`, `ghost`, `icon-circle`, optional trailing arrow `→`, loading/disabled state)
+  - [x] `Badge` / `Pill` component (variants: `highlight-name`, `mono-meter`, `category-tag`, `published`, `draft`, `warning`, `slot`)
+  - [x] `Panel` / `Card` component (flat `#FFFFFF` surface, `1px solid #D9DEE5`, `12px`/`16px` radius, zero heavy shadows)
+- [x] **1.2 Interactive & Feedback Primitives**
+  - [x] Form controls: `Input`, `Textarea`, `Select`, `ToggleSwitch`, `FormField` (label + inline error message)
+  - [x] `FileDropzone` component (drag-and-drop preview area for profile image & project mockups)
+  - [x] `Modal` / `ConfirmDialog` component (for safe deletes & slot warnings)
+  - [x] `SlideOverDrawer` component (for Admin Create/Edit Project form)
+  - [x] `Toast` notification banner (success, warning, error)
+  - [x] `EmptyState` component (clean centered `#FFFFFF` panel with optional action button)
+- [x] **1.3 Public Global Shell**
+  - [x] **Top Navigation Bar (`Navbar`)**
+    - [x] Desktop single-row header (`76px–84px`): Logo left, nav links center (`Home`, `Projects`, `About Me`, `Contact Me`) with active `#1D4ED8` bottom underline, `Let's Talk →` pill CTA right
+    - [x] Mobile navigation drawer (`< 768px`) with clean toggle button, links, and pill CTA
+  - [x] **Minimal Footer (`Footer`)**
+    - [x] Top hairline divider (`#D9DEE5`), copyright & dynamic year, compact nav links, contact details, and global social icon row (X, GitHub, LinkedIn)
 
 ---
 
@@ -314,7 +314,7 @@ portfolio/
 | Phase | Description | Status |
 | --- | --- | --- |
 | Phase 0 | Project Initialization & Code Architecture | `[x] Complete` |
-| Phase 1 | Reusable Core Components & Global Shell | `[ ] Pending` |
+| Phase 1 | Reusable Core Components & Global Shell | `[x] Complete` |
 | Phase 2 | Public Website Development (4 Pages) | `[ ] Pending` |
 | Phase 3 | Admin Panel Frontend (5 Sections + Login) | `[ ] Pending` |
 | Phase 4 | Backend Integration (Supabase Local → Sync) | `[ ] Pending` |

@@ -88,6 +88,14 @@ portfolio/
 - Added a minimal Phase 0 placeholder `src/app/page.tsx` ready for Phase 1 reusable components.
 - *Pending from user:* Connect GitHub remote URL when ready, and create `.env.local` / `.env.example` with Supabase & Web3Forms keys before Phase 4 (and final contact form testing).
 
+### Phase 1 — Reusable Core Components & Global Shell ✅ (`2026-12-20`)
+- Added `src/lib/site-config.ts` as the single source of truth for brand name, wordmark, tagline, contact details, and navigation links.
+- Built brand/visual primitives in `src/components/`: `Logo` (accent period + optional `ADMIN` badge), `Button` (4 variants, 3 sizes, arrow / loading / disabled / external states), `Badge` (7 variants with status dots), and flat hairline `Panel`.
+- Built interactive primitives in `src/components/ui/`: `FormControls` (`FormField`, `Input`, `Textarea`, `Select`, accessible `ToggleSwitch`), `FileDropzone`, `Modal` + `ConfirmDialog`, `SlideOverDrawer`, `Toast`, and `EmptyState` — all exported from the `ui` barrel file.
+- Assembled the public shell: sticky 76px `Navbar` with active blue underline and a mobile drawer, `SocialIcons` bound to global social links, a minimal `Footer`, and a new `src/app/(public)/` route group with a temporary Phase 1 component preview page. The old Phase 0 placeholder page was removed.
+- Updated the root layout for a flex column shell and added ESLint ignores for Next.js generated files.
+- Verified with `npm run type-check`, `npm run lint`, and `npm run build` — all passing with zero errors.
+
 ---
 
 *This `README.md` is updated at the end of every completed phase.*

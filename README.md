@@ -3,7 +3,7 @@
 A fast, minimal, responsive **Public Portfolio Website** (`Home`, `Projects`, `About Me`, `Contact Me`) paired with a secure **Admin Panel** (`/admin`) built in a single Next.js codebase as a **Single Source of Truth**.
 
 > **Start Date:** December 20, 2026  
-> **Roadmap:** See [`complete.md`](./complete.md) for the full phase-by-phase development plan.
+> **Roadmap:** See [`implementation.md`](./implementation.md) for the full phase-by-phase development plan.
 
 ---
 
@@ -22,7 +22,7 @@ A fast, minimal, responsive **Public Portfolio Website** (`Home`, `Projects`, `A
 
 ## Design & Architecture Documents
 
-- [`complete.md`](./complete.md) — Master development roadmap (Phases 0–7)
+- [`implementation.md`](./implementation.md) — Master development roadmap (Phases 0–7)
 - `Architect/` — Website & Admin Panel specifications and `design.md` files
 - `UI/stitch_design_specification_implementation/` — Stitch UI references
 
@@ -47,7 +47,7 @@ portfolio/
 ├── next.config.ts
 ├── postcss.config.mjs
 ├── eslint.config.mjs
-└── complete.md
+└── implementation.md
 ```
 
 ---

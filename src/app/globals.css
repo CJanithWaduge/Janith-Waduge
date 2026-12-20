@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Colour Palette — strictly from website_design.md & admin_panel_design.md */
+  --color-bg: #F8F7F4;
+  --color-surface: #FFFFFF;
+  --color-text: #1C232B;
+  --color-text-muted: #52606D;
+  --color-primary: #1D4ED8;
+  --color-primary-tint: rgba(29, 78, 216, 0.08);
+  --color-primary-hover: #1E40AF;
+  --color-border: #D9DEE5;
+  --color-on-primary: #FFFFFF;
+
+  /* Status tokens (Admin Panel) */
+  --color-success-bg: #ECFDF5;
+  --color-success-text: #065F46;
+  --color-warning-bg: #FFFBEB;
+  --color-warning-text: #92400E;
+  --color-danger-bg: #FEF2F2;
+  --color-danger-text: #991B1B;
+
+  /* Typography */
+  --font-sans: var(--font-ibm-plex-sans), "IBM Plex Sans", Arial, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), "IBM Plex Mono", monospace;
+
+  /* Border Radii */
+  --radius-pill: 9999px;
+  --radius-media: 16px;
+  --radius-panel: 16px;
+  --radius-card: 12px;
+  --radius-input: 10px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.site-container {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+
+.section-spacing {
+  padding-block: clamp(4rem, 7vw, 6.5rem);
+}

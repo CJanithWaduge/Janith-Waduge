@@ -1,0 +1,93 @@
+# Personal Portfolio Website & Admin Panel
+
+A fast, minimal, responsive **Public Portfolio Website** (`Home`, `Projects`, `About Me`, `Contact Me`) paired with a secure **Admin Panel** (`/admin`) built in a single Next.js codebase as a **Single Source of Truth**.
+
+> **Start Date:** December 20, 2026  
+> **Roadmap:** See [`complete.md`](./complete.md) for the full phase-by-phase development plan.
+
+---
+
+## Tech Stack
+
+- **Framework:** Next.js 15 (App Router) + TypeScript
+- **Styling:** Tailwind CSS v4 with custom design tokens (`#F8F7F4`, `#FFFFFF`, `#1C232B`, `#52606D`, `#1D4ED8`, `#D9DEE5`)
+- **Typography:** `IBM Plex Sans` & `IBM Plex Mono` (`next/font/google`)
+- **Validation:** Zod (`https://` URL enforcement, form & project schemas)
+- **Icons:** Lucide React
+- **Backend (Phase 4):** Supabase (PostgreSQL, Auth, Row Level Security, Storage)
+- **Contact Form:** Web3Forms (`https://api.web3forms.com/submit`)
+- **CI/CD & Hosting:** GitHub (Version Control & GitHub Actions) + Vercel
+
+---
+
+## Design & Architecture Documents
+
+- [`complete.md`](./complete.md) — Master development roadmap (Phases 0–7)
+- `Architect/` — Website & Admin Panel specifications and `design.md` files
+- `UI/stitch_design_specification_implementation/` — Stitch UI references
+
+---
+
+## Folder Structure (Phase 0)
+
+```text
+portfolio/
+├── src/
+│   ├── app/
+│   │   ├── globals.css          # Tailwind v4 + portfolio design tokens
+│   │   ├── layout.tsx           # Root layout & IBM Plex fonts
+│   │   └── page.tsx             # Phase 0 placeholder page
+│   ├── lib/
+│   │   ├── validators.ts        # Zod schemas (https:// URL & forms)
+│   │   └── mock-data.ts         # Starter mock data for Phases 2–3
+│   └── types/
+│       └── portfolio.ts         # Shared TypeScript interfaces
+├── package.json
+├── tsconfig.json
+├── next.config.ts
+├── postcss.config.mjs
+├── eslint.config.mjs
+└── complete.md
+```
+
+---
+
+## Getting Started (Local Development)
+
+1. **Install dependencies** (already completed during Phase 0):
+   ```bash
+   npm install
+   ```
+2. **Environment variables:** Create a `.env.local` file in the project root with:
+   ```env
+   NEXT_PUBLIC_SUPABASE_URL=https://your-project-id.supabase.co
+   NEXT_PUBLIC_SUPABASE_ANON_KEY=your-supabase-anon-key
+   NEXT_PUBLIC_WEB3FORMS_KEY=your-web3forms-access-key
+   ```
+3. **Run the dev server:**
+   ```bash
+   npm run dev
+   ```
+4. **Verify types & build:**
+   ```bash
+   npm run type-check
+   npm run lint
+   npm run build
+   ```
+
+---
+
+## Phase Progress Log
+
+### Phase 0 — Project Initialization & Code Architecture ✅ (`2026-12-20`)
+- Initialized Git repository on `main` branch with `.gitignore` protecting dependencies, build outputs, and `.env*` secrets.
+- Configured Next.js (App Router), strict TypeScript (`@/*` path alias), Tailwind CSS v4, PostCSS, and ESLint.
+- Installed dependencies: `next`, `react`, `react-dom`, `lucide-react`, `zod`, `@supabase/supabase-js`, `@supabase/ssr`, and dev tooling.
+- Loaded `IBM Plex Sans` and `IBM Plex Mono` via `next/font/google` and added exact design tokens plus fluid `.site-container` / `.section-spacing` utilities to `src/app/globals.css`.
+- Created shared TypeScript types (`src/types/portfolio.ts`), Zod validation schemas (`src/lib/validators.ts`), and starter mock data (`src/lib/mock-data.ts`).
+- Added a minimal Phase 0 placeholder `src/app/page.tsx` ready for Phase 1 reusable components.
+- *Pending from user:* Connect GitHub remote URL when ready, and create `.env.local` / `.env.example` with Supabase & Web3Forms keys before Phase 4 (and final contact form testing).
+
+---
+
+*This `README.md` is updated at the end of every completed phase.*

@@ -28,20 +28,49 @@ A fast, minimal, responsive **Public Portfolio Website** (`Home`, `Projects`, `A
 
 ---
 
-## Folder Structure (Phase 0)
+## Folder Structure
 
 ```text
 portfolio/
+├── Architect/                        # Specs & design.md documents
+├── UI/                               # Stitch UI references
 ├── src/
 │   ├── app/
-│   │   ├── globals.css          # Tailwind v4 + portfolio design tokens
-│   │   ├── layout.tsx           # Root layout & IBM Plex fonts
-│   │   └── page.tsx             # Phase 0 placeholder page
+│   │   ├── (public)/                 # Public portfolio routes
+│   │   │   ├── layout.tsx            # Navbar + Footer shell
+│   │   │   ├── page.tsx              # Home (/)
+│   │   │   ├── projects/page.tsx     # Projects (/projects)
+│   │   │   ├── about/page.tsx        # About Me (/about)
+│   │   │   └── contact/page.tsx      # Contact Me (/contact)
+│   │   ├── admin/                    # Admin Panel routes (UI-only until Phase 4)
+│   │   │   ├── layout.tsx            # AdminDataProvider + AdminShell
+│   │   │   ├── login/page.tsx        # Mock sign-in (/admin/login)
+│   │   │   ├── page.tsx              # Overview dashboard (/admin)
+│   │   │   ├── home/page.tsx         # Home controls (/admin/home)
+│   │   │   ├── projects/page.tsx     # Projects CRUD (/admin/projects)
+│   │   │   ├── categories/page.tsx   # Categories manager (/admin/categories)
+│   │   │   └── socials/page.tsx      # Social links (/admin/socials)
+│   │   ├── globals.css               # Tailwind v4 + portfolio design tokens
+│   │   └── layout.tsx                # Root layout & IBM Plex fonts
+│   ├── components/
+│   │   ├── admin/                    # AdminDataProvider, AdminShell, ProjectFormDrawer
+│   │   ├── layout/                   # Logo, Navbar, Footer, SocialIcons
+│   │   ├── public/
+│   │   │   ├── home/                 # Hero, FeaturedProjects
+│   │   │   ├── projects/             # ProjectsExplorer
+│   │   │   ├── about/                # EngineeringApproach
+│   │   │   ├── contact/              # DirectContact, ContactForm
+│   │   │   ├── ProjectGallery.tsx    # Rotating media gallery
+│   │   │   └── project-utils.ts      # Shared project helper utilities
+│   │   └── ui/                       # Badge, Button, EmptyState, FileDropzone,
+│   │                                 # FormControls, Modal, Panel, SlideOverDrawer, Toast
 │   ├── lib/
-│   │   ├── validators.ts        # Zod schemas (https:// URL & forms)
-│   │   └── mock-data.ts         # Starter mock data for Phases 2–3
+│   │   ├── site-config.ts            # Central brand & contact config
+│   │   ├── validators.ts             # Zod schemas (https:// URL & forms)
+│   │   └── mock-data.ts              # Temporary UI-first data (Phases 2–3)
 │   └── types/
-│       └── portfolio.ts         # Shared TypeScript interfaces
+│       └── portfolio.ts              # Shared TypeScript interfaces
+├── .env.example
 ├── package.json
 ├── tsconfig.json
 ├── next.config.ts

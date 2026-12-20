@@ -37,3 +37,12 @@ Thumbs.db
 # Local tool caches (auto-generated, e.g. PowerShell ModuleAnalysisCache)
 /Microsoft/
 **/ModuleAnalysisCache
+
+# Agents
+/.opencode/
+
+# UI
+/UI
+
+# Architecture
+/Architect

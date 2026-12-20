@@ -96,6 +96,14 @@ portfolio/
 - Updated the root layout for a flex column shell and added ESLint ignores for Next.js generated files.
 - Verified with `npm run type-check`, `npm run lint`, and `npm run build` — all passing with zero errors.
 
+### Phase 2 — Public Website Development ✅ (`2026-12-20`)
+- **Home (`/`):** Hero with completed-projects meter, pill-highlighted name, tagline, CTA row, global social icons, and an oval profile frame; two featured project slots with rotating screenshot galleries and context-aware action links.
+- **Projects (`/projects`):** Strict Web Development / ERP-POS division tabs, per-division category filters, full-width horizontal showcase bands with media previews and ERP client metadata, client-side pagination (3 per page) with page-1 reset, and a clean empty state.
+- **About (`/about`):** Editorial professional background, 5 staggered pill capsules for the engineering approach with a curved dashed SVG connector, a 2×2 "How I help" grid, and an education timeline.
+- **Contact (`/contact`):** Direct contact column (mailto + copy-to-clipboard, WhatsApp, location/availability, socials) and a Zod-validated inquiry form posting to Web3Forms with loading, inline success, and error states that preserve entered text.
+- Expanded `src/lib/mock-data.ts` with realistic published/draft projects across both divisions so filtering and pagination can be verified before Supabase.
+- Verified with `npm run type-check`, `npm run lint`, and `npm run build` — all passing with zero errors; `/`, `/projects`, `/about`, and `/contact` all prerender successfully.
+
 ---
 
 *This `README.md` is updated at the end of every completed phase.*

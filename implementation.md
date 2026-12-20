@@ -141,58 +141,58 @@ portfolio/
 > Build each page strictly from Section → Subsection using `mock-data.ts` first, verifying mobile (`375px`), tablet (`768px`), and desktop (`1280px+`).
 
 ### 2.1 Home Page (`/`)
-- [ ] **Section A: Hero Section**
-  - [ ] *Sub A.1 — Completed Projects Meter:* Live monospace badge pill (e.g., `12+ COMPLETED PROJECTS`)
-  - [ ] *Sub A.2 — Headline & Positioning:* `I'm` + signature `#1D4ED8` pill-highlighted name badge + sentence: *“I build websites, ERP systems, and point-of-sale (POS) software for businesses.”*
-  - [ ] *Sub A.3 — Action Row:* Primary pill CTA (`View Projects →`) and secondary link (`Contact Me →`)
-  - [ ] *Sub A.4 — Social Icon Row:* Circular soft-tinted icon buttons (`X`, `GitHub`, `LinkedIn`, plus extra enabled links)
-  - [ ] *Sub A.5 — Profile Image Frame (Right Column):* Large oval/portrait crop (`~4:5`) with subtle outer hairline accent arc, clean edge
-  - [ ] *Sub A.6 — Responsive Stack:* Vertical stack below `900px` with balanced spacing
-- [ ] **Section B: Two Featured Completed Projects**
-  - [ ] *Sub B.1 — Section Header:* `FEATURED WORK` eyebrow (`IBM Plex Mono`) + concise heading
-  - [ ] *Sub B.2 — Featured Slots (`Slot 1`, `Slot 2`):* Spacious 2-column horizontal showcase bands
-  - [ ] *Sub B.3 — Rotating Screenshot Gallery:* Multi-image preview with previous/next controls or dot indicators
-  - [ ] *Sub B.4 — Project Details & Action Button:* Project name, concise description, and pill CTA (`Live Demo →` / `View Gallery →` / `Watch Walkthrough →`)
+- [x] **Section A: Hero Section**
+  - [x] *Sub A.1 — Completed Projects Meter:* Live monospace badge pill (e.g., `12+ COMPLETED PROJECTS`)
+  - [x] *Sub A.2 — Headline & Positioning:* `I'm` + signature `#1D4ED8` pill-highlighted name badge + sentence: *“I build websites, ERP systems, and point-of-sale (POS) software for businesses.”*
+  - [x] *Sub A.3 — Action Row:* Primary pill CTA (`View Projects →`) and secondary link (`Contact Me →`)
+  - [x] *Sub A.4 — Social Icon Row:* Circular soft-tinted icon buttons (`X`, `GitHub`, `LinkedIn`, plus extra enabled links)
+  - [x] *Sub A.5 — Profile Image Frame (Right Column):* Large oval/portrait crop (`~4:5`) with subtle outer hairline accent arc, clean edge
+  - [x] *Sub A.6 — Responsive Stack:* Vertical stack below `900px` with balanced spacing
+- [x] **Section B: Two Featured Completed Projects**
+  - [x] *Sub B.1 — Section Header:* `FEATURED WORK` eyebrow (`IBM Plex Mono`) + concise heading
+  - [x] *Sub B.2 — Featured Slots (`Slot 1`, `Slot 2`):* Spacious 2-column horizontal showcase bands
+  - [x] *Sub B.3 — Rotating Screenshot Gallery:* Multi-image preview with previous/next controls or dot indicators
+  - [x] *Sub B.4 — Project Details & Action Button:* Project name, concise description, and pill CTA (`Live Demo →` / `View Gallery →` / `Watch Walkthrough →`)
 
 ### 2.2 Projects Page (`/projects`)
-- [ ] **Section A: Heading Section**
-  - [ ] Eyebrow (`Selected Client Work`), Heading (`Projects built for real businesses.`), and description with generous whitespace below
-- [ ] **Section B: Division Toggle (Primary Tabs)**
-  - [ ] Strictly separated primary tabs: `Web Development` | `ERP / POS Systems`
-  - [ ] Switching tabs updates the list, swaps category sub-tabs, and resets pagination to Page 1
-- [ ] **Section C: Category Sub-Tabs (Filter Bar)**
-  - [ ] Always show `All` first, followed by division-specific dynamic categories (Web: `Online Business`, `Tech-related`, `Travel Agencies`, `Transport Agencies`, `Hotel-related`; ERP/POS: separate list)
-  - [ ] Horizontal scroll or clean wrap on mobile screens
-- [ ] **Section D: Horizontal Showcase Bands**
-  - [ ] *Sub D.1 — Row Layout:* Full-width stacked bands (no boxy card grids), `1px solid #D9DEE5` bottom hairline dividers
-  - [ ] *Sub D.2 — Left Column (Media Preview `~50–55%`):* Desktop/mobile mockup images or embedded video clip with clean media switcher
-  - [ ] *Sub D.3 — Right Column (Details `~45–50%`):* Category tag (`IBM Plex Mono`), project name, optional ERP/POS `Company / Client Name` & `CEO / Stakeholder Name(s)`, concise description, conditional `Live Demo →` / fallback buttons
-  - [ ] *Sub D.4 — Mobile Stack:* Media preview on top, project details underneath
-- [ ] **Section E: Pagination & Empty State**
-  - [ ] Client-side pagination (`3–5` projects per page), active pill in `#1D4ED8`, auto-reset to Page 1 on filter/division change
-  - [ ] Clean empty state when a category has zero published projects
+- [x] **Section A: Heading Section**
+  - [x] Eyebrow (`Selected Client Work`), Heading (`Projects built for real businesses.`), and description with generous whitespace below
+- [x] **Section B: Division Toggle (Primary Tabs)**
+  - [x] Strictly separated primary tabs: `Web Development` | `ERP / POS Systems`
+  - [x] Switching tabs updates the list, swaps category sub-tabs, and resets pagination to Page 1
+- [x] **Section C: Category Sub-Tabs (Filter Bar)**
+  - [x] Always show `All` first, followed by division-specific dynamic categories (Web: `Online Business`, `Tech-related`, `Travel Agencies`, `Transport Agencies`, `Hotel-related`; ERP/POS: separate list)
+  - [x] Horizontal scroll or clean wrap on mobile screens
+- [x] **Section D: Horizontal Showcase Bands**
+  - [x] *Sub D.1 — Row Layout:* Full-width stacked bands (no boxy card grids), `1px solid #D9DEE5` bottom hairline dividers
+  - [x] *Sub D.2 — Left Column (Media Preview `~50–55%`):* Desktop/mobile mockup images or embedded video clip with clean media switcher
+  - [x] *Sub D.3 — Right Column (Details `~45–50%`):* Category tag (`IBM Plex Mono`), project name, optional ERP/POS `Company / Client Name` & `CEO / Stakeholder Name(s)`, concise description, conditional `Live Demo →` / fallback buttons
+  - [x] *Sub D.4 — Mobile Stack:* Media preview on top, project details underneath
+- [x] **Section E: Pagination & Empty State**
+  - [x] Client-side pagination (`3–5` projects per page), active pill in `#1D4ED8`, auto-reset to Page 1 on filter/division change
+  - [x] Clean empty state when a category has zero published projects
 
 ### 2.3 About Me Page (`/about`)
-- [ ] **Section A: Professional Background**
-  - [ ] Clean editorial column (`max-w-[72ch]`) covering Software Engineer Intern at Codesight Global, UK LMS redesign/bug fixes, ERP for an incense management agency, and electrical engineering company website
-- [ ] **Section B: Engineering Approach (5-Step Staggered Capsules)**
-  - [ ] *Sub B.1 — Desktop Staggered Capsules:* 5 tall `border-radius: 9999px` vertical containers in wave alignment (`Discovery Call` center, `Direction & Preview` up, `Review & Feedback` down, `Refinements` up, `Final Handover` center)
-  - [ ] *Sub B.2 — Curved Dashed Connectors:* Background SVG curves (`#D9DEE5`, `z-index: 0`) connecting steps 1 → 5
-  - [ ] *Sub B.3 — Mobile/Tablet Layout (`< 1024px`):* Clean single vertical column without stagger offset, connected by vertical dashed line or even spacing
-- [ ] **Section C: Technical Experience — How I Help Your Business**
-  - [ ] 2×2 open grid for: Fast Mobile-Friendly Websites, Easy-to-Manage Admin Panels, Custom ERP & POS Systems, Reliable & Low-Cost Hosting
-- [ ] **Section D: Education**
-  - [ ] Vertical timeline list with monospace date ranges: Wayamba University of Sri Lanka (`2021 – 2025`) & AIMS Certificate (`2025`)
+- [x] **Section A: Professional Background**
+  - [x] Clean editorial column (`max-w-[72ch]`) covering Software Engineer Intern at Codesight Global, UK LMS redesign/bug fixes, ERP for an incense management agency, and electrical engineering company website
+- [x] **Section B: Engineering Approach (5-Step Staggered Capsules)**
+  - [x] *Sub B.1 — Desktop Staggered Capsules:* 5 tall `border-radius: 9999px` vertical containers in wave alignment (`Discovery Call` center, `Direction & Preview` up, `Review & Feedback` down, `Refinements` up, `Final Handover` center)
+  - [x] *Sub B.2 — Curved Dashed Connectors:* Background SVG curves (`#D9DEE5`, `z-index: 0`) connecting steps 1 → 5
+  - [x] *Sub B.3 — Mobile/Tablet Layout (`< 1024px`):* Clean single vertical column without stagger offset, connected by vertical dashed line or even spacing
+- [x] **Section C: Technical Experience — How I Help Your Business**
+  - [x] 2×2 open grid for: Fast Mobile-Friendly Websites, Easy-to-Manage Admin Panels, Custom ERP & POS Systems, Reliable & Low-Cost Hosting
+- [x] **Section D: Education**
+  - [x] Vertical timeline list with monospace date ranges: Wayamba University of Sri Lanka (`2021 – 2025`) & AIMS Certificate (`2025`)
 
 ### 2.4 Contact Me Page (`/contact`)
-- [ ] **Section A: Heading Section**
-  - [ ] Eyebrow (`Contact`), Heading (`Let’s build something useful for your business.`), concise note with 24-hour response time
-- [ ] **Section B: Left Column — Direct Contact Info**
-  - [ ] Email (`mailto:` + copy-to-clipboard button), WhatsApp/Phone button, Location & Availability status pill (`Available for new projects`), global social icons
-- [ ] **Section C: Right Column — Inquiry Form (Web3Forms)**
-  - [ ] Fields: `Name`, `Email or WhatsApp Number`, `Project Type` dropdown (`Web Development`, `ERP / POS System`, `Admin Panel`, `Other`), `Message` textarea
-  - [ ] Full-pill `Send Message →` submit button wired to `https://api.web3forms.com/submit` via `fetch()` POST
-  - [ ] Loading / Disabled state, inline success confirmation, and inline error state preserving entered text
+- [x] **Section A: Heading Section**
+  - [x] Eyebrow (`Contact`), Heading (`Let’s build something useful for your business.`), concise note with 24-hour response time
+- [x] **Section B: Left Column — Direct Contact Info**
+  - [x] Email (`mailto:` + copy-to-clipboard button), WhatsApp/Phone button, Location & Availability status pill (`Available for new projects`), global social icons
+- [x] **Section C: Right Column — Inquiry Form (Web3Forms)**
+  - [x] Fields: `Name`, `Email or WhatsApp Number`, `Project Type` dropdown (`Web Development`, `ERP / POS System`, `Admin Panel`, `Other`), `Message` textarea
+  - [x] Full-pill `Send Message →` submit button wired to `https://api.web3forms.com/submit` via `fetch()` POST
+  - [x] Loading / Disabled state, inline success confirmation, and inline error state preserving entered text
 
 ---
 
@@ -315,7 +315,7 @@ portfolio/
 | --- | --- | --- |
 | Phase 0 | Project Initialization & Code Architecture | `[x] Complete` |
 | Phase 1 | Reusable Core Components & Global Shell | `[x] Complete` |
-| Phase 2 | Public Website Development (4 Pages) | `[ ] Pending` |
+| Phase 2 | Public Website Development (4 Pages) | `[x] Complete` |
 | Phase 3 | Admin Panel Frontend (5 Sections + Login) | `[ ] Pending` |
 | Phase 4 | Backend Integration (Supabase Local → Sync) | `[ ] Pending` |
 | Phase 5 | Automated Testing Scripts (Vitest + Playwright) | `[ ] Pending` |

@@ -1,10 +1,15 @@
 import type { PortfolioData } from "@/types/portfolio";
 
+/**
+ * Temporary UI-first data for Phases 2–3.
+ * Media arrays are intentionally empty — the public gallery renders a clean
+ * placeholder frame until Supabase Storage supplies real screenshots.
+ */
 export const mockPortfolioData: PortfolioData = {
   globalSettings: {
     profileImageUrl: "",
     profileImageAlt: "Portrait profile photo",
-    completedProjectsMeter: 8,
+    completedProjectsMeter: 12,
     meterAutoSync: false,
     socialLinks: {
       x: "https://x.com/",
@@ -22,7 +27,13 @@ export const mockPortfolioData: PortfolioData = {
       { id: "web-5", division: "web", name: "Hotel-related", order: 5, visible: true },
     ],
     erp_pos: [
-      { id: "erp-1", division: "erp_pos", name: "Manufacturing & Inventory", order: 1, visible: true },
+      {
+        id: "erp-1",
+        division: "erp_pos",
+        name: "Manufacturing & Inventory",
+        order: 1,
+        visible: true,
+      },
       { id: "erp-2", division: "erp_pos", name: "Retail POS", order: 2, visible: true },
     ],
   },
@@ -32,19 +43,94 @@ export const mockPortfolioData: PortfolioData = {
       division: "web",
       category: "Tech-related",
       name: "Electrical Engineering Company Website",
-      companyName: "Sample Electrical Engineering Co.",
+      companyName: "",
       ceoNames: [],
       description:
-        "Fast, mobile-friendly business website showcasing engineering services, project portfolio, and direct client inquiry flows.",
+        "A fast, mobile-friendly website showcasing engineering services, completed projects, and a direct client inquiry flow for a specialist electrical company.",
       media: {
         images: [],
         videoUrl: "",
-        galleryUrl: "",
+        galleryUrl: "https://example.com/electrical-website-gallery",
       },
       liveDemoUrl: "",
       featuredHomeSlot: 1,
       published: true,
       order: 1,
+    },
+    {
+      id: "proj-web-2",
+      division: "web",
+      category: "Hotel-related",
+      name: "Boutique Hotel Booking Website",
+      companyName: "",
+      ceoNames: [],
+      description:
+        "A clean booking-first website with room showcases, availability enquiries, and a simple content structure the hotel team can maintain themselves.",
+      media: { images: [], videoUrl: "", galleryUrl: "" },
+      liveDemoUrl: "",
+      featuredHomeSlot: null,
+      published: true,
+      order: 2,
+    },
+    {
+      id: "proj-web-3",
+      division: "web",
+      category: "Travel Agencies",
+      name: "Travel Agency Landing Page",
+      companyName: "",
+      ceoNames: [],
+      description:
+        "A destination-focused landing page that turns package enquiries into conversations with clear itinerary highlights and prominent contact actions.",
+      media: { images: [], videoUrl: "", galleryUrl: "" },
+      liveDemoUrl: "",
+      featuredHomeSlot: null,
+      published: true,
+      order: 3,
+    },
+    {
+      id: "proj-web-4",
+      division: "web",
+      category: "Transport Agencies",
+      name: "Transport Fleet Booking Portal",
+      companyName: "",
+      ceoNames: [],
+      description:
+        "A lightweight reservation portal for a transport operator, with service categories, vehicle previews, and a streamlined quote request flow.",
+      media: { images: [], videoUrl: "", galleryUrl: "" },
+      liveDemoUrl: "",
+      featuredHomeSlot: null,
+      published: true,
+      order: 4,
+    },
+    {
+      id: "proj-web-5",
+      division: "web",
+      category: "Online Business",
+      name: "Online Retail Storefront",
+      companyName: "",
+      ceoNames: [],
+      description:
+        "An approachable storefront for a growing online business, built around product discovery, trust signals, and a frictionless checkout handoff.",
+      media: { images: [], videoUrl: "", galleryUrl: "" },
+      liveDemoUrl: "",
+      featuredHomeSlot: null,
+      published: true,
+      order: 5,
+    },
+    {
+      id: "proj-web-6",
+      division: "web",
+      category: "Tech-related",
+      name: "SaaS Product Marketing Site",
+      companyName: "",
+      ceoNames: [],
+      description:
+        "A draft marketing site for a software product, currently being refined before it is published to clients.",
+      media: { images: [], videoUrl: "", galleryUrl: "" },
+      liveDemoUrl: "",
+      featuredHomeSlot: null,
+      published: false,
+      order: 6,
     },
     {
       id: "proj-erp-1",
@@ -54,16 +140,61 @@ export const mockPortfolioData: PortfolioData = {
       companyName: "Sample Incense Management Agency",
       ceoNames: [],
       description:
-        "Custom ERP platform replacing manual notebooks and spreadsheets with inventory tracking, billing, and daily operational dashboards.",
+        "A custom ERP platform replacing manual notebooks and spreadsheets with inventory tracking, billing, and daily operational dashboards.",
       media: {
         images: [],
-        videoUrl: "",
+        videoUrl: "https://example.com/incense-erp-walkthrough",
         galleryUrl: "",
       },
       liveDemoUrl: "",
       featuredHomeSlot: 2,
       published: true,
       order: 1,
+    },
+    {
+      id: "proj-erp-2",
+      division: "erp_pos",
+      category: "Retail POS",
+      name: "Retail POS for a Grocery Chain",
+      companyName: "Sample Grocery Group",
+      ceoNames: ["Sample Stakeholder"],
+      description:
+        "A point-of-sale system with barcode billing, stock movements, and end-of-day reconciliation designed for busy retail counters.",
+      media: { images: [], videoUrl: "", galleryUrl: "" },
+      liveDemoUrl: "",
+      featuredHomeSlot: null,
+      published: true,
+      order: 2,
+    },
+    {
+      id: "proj-erp-3",
+      division: "erp_pos",
+      category: "Manufacturing & Inventory",
+      name: "Inventory Dashboard for an Electrical Distributor",
+      companyName: "Sample Electrical Distributor",
+      ceoNames: [],
+      description:
+        "A central inventory dashboard giving managers live stock levels, low-stock alerts, and simple purchase-order tracking.",
+      media: { images: [], videoUrl: "", galleryUrl: "" },
+      liveDemoUrl: "",
+      featuredHomeSlot: null,
+      published: true,
+      order: 3,
+    },
+    {
+      id: "proj-erp-4",
+      division: "erp_pos",
+      category: "Retail POS",
+      name: "Multi-Outlet POS Rollout",
+      companyName: "Sample Retail Partner",
+      ceoNames: [],
+      description:
+        "A draft rollout plan for synchronised billing and inventory across multiple retail outlets.",
+      media: { images: [], videoUrl: "", galleryUrl: "" },
+      liveDemoUrl: "",
+      featuredHomeSlot: null,
+      published: false,
+      order: 4,
     },
   ],
 };

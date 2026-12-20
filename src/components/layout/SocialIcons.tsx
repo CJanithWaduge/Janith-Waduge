@@ -10,7 +10,7 @@ export interface SocialIconsProps {
 }
 
 /** X (formerly Twitter) mark — lucide's Twitter glyph is a bird, so inline it. */
-function XIcon({ className }: { className?: string }) {
+export function XIcon({ className }: { className?: string }) {
   return (
     <svg
       viewBox="0 0 24 24"

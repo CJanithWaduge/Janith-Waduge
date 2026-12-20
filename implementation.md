@@ -201,37 +201,37 @@ portfolio/
 > Build the complete Admin UI using `mock-data.ts` first to validate workflows, guards, and forms before wiring Supabase.
 
 ### 3.1 Admin Shell & Authentication UI
-- [ ] **Login Page (`/admin/login`):** Clean centered `#FFFFFF` card with email/password fields, validation errors, and pill submit button
-- [ ] **Admin Layout:** Fixed left sidebar (`240px–260px`) with `ADMIN` badge, 5 nav items (`Overview`, `Home Controls`, `Projects`, `Categories`, `Social Links`), `View Live Site →` link, mobile collapsible drawer, and top workspace header bar
+- [x] **Login Page (`/admin/login`):** Clean centered `#FFFFFF` card with email/password fields, validation errors, and pill submit button
+- [x] **Admin Layout:** Fixed left sidebar (`240px–260px`) with `ADMIN` badge, 5 nav items (`Overview`, `Home Controls`, `Projects`, `Categories`, `Social Links`), `View Live Site →` link, mobile collapsible drawer, and top workspace header bar
 
 ### 3.2 Overview Dashboard (`/admin`)
-- [ ] 3 flat KPI panels: Completed Project Meter (auto-sync/manual pill), Published vs. Draft count (`Web` vs `ERP/POS`), Featured Slots status (`2 / 2` or amber warning)
-- [ ] Quick-action pill buttons row (`Edit Home Profile`, `Add Web Project`, `Add ERP/POS Project`, `Update Socials`)
+- [x] 3 flat KPI panels: Completed Project Meter (auto-sync/manual pill), Published vs. Draft count (`Web` vs `ERP/POS`), Featured Slots status (`2 / 2` or amber warning)
+- [x] Quick-action pill buttons row (`Edit Home Profile`, `Add Web Project`, `Add ERP/POS Project`, `Update Socials`)
 
 ### 3.3 Home Page Controls (`/admin/home`)
-- [ ] **Profile Image Panel:** Oval live preview mirroring public Home hero + `FileDropzone` + `Alt Text / Framing Notes` input
-- [ ] **Featured Projects Manager (`Slot 1` & `Slot 2`):** Project selector/swap, screenshot thumbnail strip, editable short description & action link
-- [ ] **Featured Slot Guard Banner:** Inline amber warning if `> 2` projects are assigned to featured slots
-- [ ] **Completed Project Meter:** Bold monospace counter + `Auto-sync` / `Manual override` toggle & input
+- [x] **Profile Image Panel:** Oval live preview mirroring public Home hero + `FileDropzone` + `Alt Text / Framing Notes` input
+- [x] **Featured Projects Manager (`Slot 1` & `Slot 2`):** Project selector/swap, screenshot thumbnail strip, editable short description & action link
+- [x] **Featured Slot Guard Banner:** Inline amber warning if `> 2` projects are assigned to featured slots
+- [x] **Completed Project Meter:** Bold monospace counter + `Auto-sync` / `Manual override` toggle & input
 
 ### 3.4 Projects CRUD Workspace (`/admin/projects`)
-- [ ] Division toggle tabs (`Web Development` | `ERP / POS Systems`) with strict data separation
-- [ ] Filter toolbar (Category dropdown, Status filter: `All` / `Published` / `Draft`, Search input, `+ New Project` pill CTA)
-- [ ] Sortable project list/table (thumbnail, name, category, client column for ERP/POS, featured slot chip, status pill, order number, Edit/Preview/Delete icons)
-- [ ] Create / Edit `SlideOverDrawer` form:
-  - [ ] Basic Info (Name, Category from active division, conditional ERP/POS Company & CEO/Stakeholder chips, Description)
-  - [ ] Media & Proof of Work (Multi-image uploader, sortable thumbnails, Video Clip URL, Fallback Gallery URL, Live Demo URL)
-  - [ ] Publishing & Placement (`Draft`/`Published` toggle, `Featured Home Slot` selector with guard, `Sort Order`)
+- [x] Division toggle tabs (`Web Development` | `ERP / POS Systems`) with strict data separation
+- [x] Filter toolbar (Category dropdown, Status filter: `All` / `Published` / `Draft`, Search input, `+ New Project` pill CTA)
+- [x] Sortable project list/table (thumbnail, name, category, client column for ERP/POS, featured slot chip, status pill, order number, Edit/Preview/Delete icons)
+- [x] Create / Edit `SlideOverDrawer` form:
+  - [x] Basic Info (Name, Category from active division, conditional ERP/POS Company & CEO/Stakeholder chips, Description)
+  - [x] Media & Proof of Work (Multi-image uploader, sortable thumbnails, Video Clip URL, Fallback Gallery URL, Live Demo URL)
+  - [x] Publishing & Placement (`Draft`/`Published` toggle, `Featured Home Slot` selector with guard, `Sort Order`)
 
 ### 3.5 Dynamic Categories Manager (`/admin/categories`)
-- [ ] Division toggle (`Web Development` | `ERP / POS Systems`)
-- [ ] Inline `+ Add Category` form, rename input, reorder handles, linked project count badge, hide/visibility toggle
-- [ ] Safe-delete warning modal prompting reassignment when a category still has projects
+- [x] Division toggle (`Web Development` | `ERP / POS Systems`)
+- [x] Inline `+ Add Category` form, rename input, reorder handles, linked project count badge, hide/visibility toggle
+- [x] Safe-delete warning modal prompting reassignment when a category still has projects
 
 ### 3.6 Global Social Media Links (`/admin/socials`)
-- [ ] Central rows for `X`, `GitHub`, `LinkedIn` with circular icon preview, `https://` URL input, and enable/disable toggle
-- [ ] Extensible `+ Add Social Link` button for extra links (with reorder/delete)
-- [ ] Floating bottom `Unsaved Changes` pill bar (`Discard` / `Save Changes`)
+- [x] Central rows for `X`, `GitHub`, `LinkedIn` with circular icon preview, `https://` URL input, and enable/disable toggle
+- [x] Extensible `+ Add Social Link` button for extra links (with reorder/delete)
+- [x] Floating bottom `Unsaved Changes` pill bar (`Discard` / `Save Changes`)
 
 ---
 
@@ -316,7 +316,7 @@ portfolio/
 | Phase 0 | Project Initialization & Code Architecture | `[x] Complete` |
 | Phase 1 | Reusable Core Components & Global Shell | `[x] Complete` |
 | Phase 2 | Public Website Development (4 Pages) | `[x] Complete` |
-| Phase 3 | Admin Panel Frontend (5 Sections + Login) | `[ ] Pending` |
+| Phase 3 | Admin Panel Frontend (5 Sections + Login) | `[x] Complete` |
 | Phase 4 | Backend Integration (Supabase Local → Sync) | `[ ] Pending` |
 | Phase 5 | Automated Testing Scripts (Vitest + Playwright) | `[ ] Pending` |
 | Phase 6 | QA, Responsiveness, Accessibility & Security | `[ ] Pending` |

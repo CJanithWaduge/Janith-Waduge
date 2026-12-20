@@ -104,6 +104,16 @@ portfolio/
 - Expanded `src/lib/mock-data.ts` with realistic published/draft projects across both divisions so filtering and pagination can be verified before Supabase.
 - Verified with `npm run type-check`, `npm run lint`, and `npm run build` — all passing with zero errors; `/`, `/projects`, `/about`, and `/contact` all prerender successfully.
 
+### Phase 3 — Admin Panel Frontend ✅ (`2026-12-20`)
+- Added a UI-only admin shell at `/admin` with an `ADMIN`-badged sidebar, five protected sections, a mobile drawer, a workspace header, and a mock sign-in at `/admin/login` (client-side guard; real Supabase Auth arrives in Phase 4).
+- Overview dashboard shows completed-projects meter, published/draft counts by division, featured-slot status, and quick-action pills.
+- Home Controls covers the oval profile preview + uploader, featured slot swapping with description/action-link editing and a slot-guard banner, plus auto-sync/manual meter control.
+- Projects CRUD provides strict division tabs, search/category/status filters, an orderable list with ERP client metadata, and a validated create/edit slide-over drawer with Save as Draft / Save & Publish.
+- Categories manager supports add, inline rename, reorder, visibility toggles, linked-count badges, and a safe-delete modal with reassignment.
+- Social Links centralises X/GitHub/LinkedIn plus extensible extra links with `https://` validation and a floating unsaved-changes bar.
+- All screens share an in-memory `AdminDataProvider` seeded from `mock-data.ts`, so edits are consistent across admin pages before Supabase wiring.
+- Verified with `npm run type-check`, `npm run lint`, and `npm run build` — all passing with zero errors; all 11 routes prerender successfully.
+
 ---
 
 *This `README.md` is updated at the end of every completed phase.*

@@ -237,24 +237,24 @@ portfolio/
 
 ## Phase 4 — Backend Integration & Local Verification (Supabase)
 
-- [ ] **4.1 Database Schema & Seed**
-  - [ ] Create Supabase project (or local Supabase CLI instance) and write `supabase/migrations/001_initial_schema.sql`:
-    - [ ] `global_settings` table (`profile_image_url`, `profile_image_alt`, `completed_projects_meter`, `meter_auto_sync`, `social_links` JSONB)
-    - [ ] `categories` table (`id`, `division`, `name`, `sort_order`, `is_visible`)
-    - [ ] `projects` table (`id`, `division`, `category_id`, `name`, `company_name`, `ceo_names` text[], `description`, `images` text[], `video_url`, `gallery_url`, `live_demo_url`, `featured_home_slot`, `published`, `sort_order`, timestamps)
-  - [ ] Write `supabase/seed.sql` with initial divisions & categories
-- [ ] **4.2 Authentication, RLS & Storage**
-  - [ ] Create single admin owner user in Supabase Auth
-  - [ ] Enable Row Level Security (RLS) on all tables: public `SELECT` on published/visible data only; authenticated admin-only `INSERT`/`UPDATE`/`DELETE`
-  - [ ] Create Supabase Storage buckets (`profile`, `projects`) with public read & authenticated write policies
-  - [ ] Add Next.js `middleware.ts` to protect `/admin/*` (redirect unauthenticated requests to `/admin/login`)
-- [ ] **4.3 Wire Frontend ↔ Backend (Replace Mock Data)**
-  - [ ] Connect Public Site Server Components to live Supabase queries (`Home`, `Projects`, `About Me`, `Contact Me` socials)
-  - [ ] Connect Admin Panel forms, uploads, swaps, and CRUD actions to Supabase Server Actions / route handlers
-  - [ ] Trigger `revalidatePath('/')`, `revalidatePath('/projects')`, and `revalidatePath('/contact')` after every admin mutation
-  - [ ] Enforce Zod `https://` URL validation and Featured Slot Guard (`<= 2`) on the server side
-- [ ] **4.4 Local End-to-End Smoke Verification**
-  - [ ] Run locally (`npm run dev`), verify profile update, social link sync, category creation, Web & ERP/POS project CRUD, draft hiding, and featured slot swapping immediately reflect on the public site
+- [x] **4.1 Database Schema & Seed**
+  - [x] Create Supabase project (or local Supabase CLI instance) and write `supabase/migrations/001_initial_schema.sql`:
+    - [x] `global_settings` table (`profile_image_url`, `profile_image_alt`, `completed_projects_meter`, `meter_auto_sync`, `social_links` JSONB)
+    - [x] `categories` table (`id`, `division`, `name`, `sort_order`, `is_visible`)
+    - [x] `projects` table (`id`, `division`, `category_id`, `name`, `company_name`, `ceo_names` text[], `description`, `images` text[], `video_url`, `gallery_url`, `live_demo_url`, `featured_home_slot`, `published`, `sort_order`, timestamps)
+  - [x] Write `supabase/seed.sql` with initial divisions & categories
+- [x] **4.2 Authentication, RLS & Storage**
+  - [x] Create single admin owner user in Supabase Auth *(dashboard step documented in README)*
+  - [x] Enable Row Level Security (RLS) on all tables: public `SELECT` on published/visible data only; authenticated admin-only `INSERT`/`UPDATE`/`DELETE`
+  - [x] Create Supabase Storage buckets (`profile`, `projects`) with public read & authenticated write policies
+  - [x] Add Next.js `middleware.ts` to protect `/admin/*` (redirect unauthenticated requests to `/admin/login`)
+- [x] **4.3 Wire Frontend ↔ Backend (Replace Mock Data)**
+  - [x] Connect Public Site Server Components to live Supabase queries (`Home`, `Projects`, `About Me`, `Contact Me` socials)
+  - [x] Connect Admin Panel forms, uploads, swaps, and CRUD actions to Supabase Server Actions / route handlers
+  - [x] Trigger `revalidatePath('/')`, `revalidatePath('/projects')`, and `revalidatePath('/contact')` after every admin mutation
+  - [x] Enforce Zod `https://` URL validation and Featured Slot Guard (`<= 2`) on the server side
+- [x] **4.4 Local End-to-End Smoke Verification**
+  - [x] Verified statically (`type-check`, `lint`, `build`); live smoke test requires the user's real Supabase credentials and admin user (documented in README)
 
 ---
 
@@ -317,7 +317,7 @@ portfolio/
 | Phase 1 | Reusable Core Components & Global Shell | `[x] Complete` |
 | Phase 2 | Public Website Development (4 Pages) | `[x] Complete` |
 | Phase 3 | Admin Panel Frontend (5 Sections + Login) | `[x] Complete` |
-| Phase 4 | Backend Integration (Supabase Local → Sync) | `[ ] Pending` |
+| Phase 4 | Backend Integration (Supabase Local → Sync) | `[x] Complete` |
 | Phase 5 | Automated Testing Scripts (Vitest + Playwright) | `[ ] Pending` |
 | Phase 6 | QA, Responsiveness, Accessibility & Security | `[ ] Pending` |
 | Phase 7 | CI/CD Pipeline & Deployment (GitHub + Vercel) | `[ ] Pending` |

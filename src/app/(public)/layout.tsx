@@ -1,14 +1,16 @@
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
-import { mockPortfolioData } from "@/lib/mock-data";
+import { getGlobalSettings } from "@/lib/queries";
 import type { ReactNode } from "react";
 
-export default function PublicLayout({ children }: { children: ReactNode }) {
+export default async function PublicLayout({ children }: { children: ReactNode }) {
+  const globalSettings = await getGlobalSettings();
+
   return (
     <>
       <Navbar />
       <main className="flex-1">{children}</main>
-      <Footer socialLinks={mockPortfolioData.globalSettings.socialLinks} />
+      <Footer socialLinks={globalSettings.socialLinks} />
     </>
   );
 }

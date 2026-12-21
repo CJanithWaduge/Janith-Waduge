@@ -1,5 +1,6 @@
 "use client";
 
+import { uploadProjectImagesAction } from "@/app/admin/actions";
 import {
   Button,
   FileDropzone,
@@ -10,18 +11,21 @@ import {
   Textarea,
   ToggleSwitch,
 } from "@/components/ui";
-import { projectSchema } from "@/lib/validators";
-import type { Division, Project } from "@/types/portfolio";
+import {
+  projectSchema,
+  type ProjectFormInput,
+} from "@/lib/validators";
+import type { CategoryItem, Division, Project } from "@/types/portfolio";
 import { useEffect, useState } from "react";
 
 export interface ProjectFormDrawerProps {
   open: boolean;
   onClose: () => void;
   division: Division;
-  categories: string[];
+  categories: CategoryItem[];
   project?: Project | null;
   projects: Project[];
-  onSave: (project: Project) => void;
+  onSave: (input: ProjectFormInput & { categoryId: string }) => void | Promise<void>;
 }
 
 interface FormState {
@@ -63,10 +67,14 @@ export function ProjectFormDrawer({
 }: ProjectFormDrawerProps) {
   const [form, setForm] = useState<FormState>(emptyForm);
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [uploadedUrls, setUploadedUrls] = useState<string[]>([]);
+  const [uploading, setUploading] = useState(false);
+  const [saving, setSaving] = useState(false);
 
   useEffect(() => {
     if (!open) return;
     setErrors({});
+    setUploadedUrls([]);
     setForm(
       project
         ? {
@@ -82,7 +90,11 @@ export function ProjectFormDrawer({
             order: project.order,
             published: project.published,
           }
-        : { ...emptyForm, category: categories[0] ?? "", order: projects.length + 1 }
+        : {
+            ...emptyForm,
+            category: categories[0]?.name ?? "",
+            order: projects.length + 1,
+          }
     );
   }, [open, project, categories, projects.length]);
 
@@ -98,7 +110,27 @@ export function ProjectFormDrawer({
         item.id !== project?.id && item.featuredHomeSlot === form.featuredSlot
     );
 
-  const submit = (publish: boolean) => {
+  const uploadFiles = async (files: File[]) => {
+    const formData = new FormData();
+    files.forEach((file) => formData.append("files", file));
+    setUploading(true);
+    const result = await uploadProjectImagesAction(formData);
+    setUploading(false);
+    if (result.ok && Array.isArray(result.urls)) {
+      setUploadedUrls(result.urls as string[]);
+      setErrors((current) => ({ ...current, images: "" }));
+    } else {
+      setErrors((current) => ({ ...current, images: String(result.error) }));
+    }
+  };
+
+  const submit = async (publish: boolean) => {
+    const category = categories.find((item) => item.name === form.category);
+    if (!category) {
+      setErrors({ category: "Choose a category from this division." });
+      return;
+    }
+
     const result = projectSchema.safeParse({
       division,
       category: form.category,
@@ -110,7 +142,7 @@ export function ProjectFormDrawer({
         .filter(Boolean),
       description: form.description,
       media: {
-        images: project?.media.images ?? [],
+        images: [...(project?.media.images ?? []), ...uploadedUrls],
         videoUrl: form.videoUrl,
         galleryUrl: form.galleryUrl,
       },
@@ -131,11 +163,12 @@ export function ProjectFormDrawer({
       return;
     }
 
-    onSave({
-      ...result.data,
-      id: project?.id ?? `proj-${crypto.randomUUID()}`,
-    });
+    setSaving(true);
+    await onSave({ ...result.data, categoryId: category.id });
+    setSaving(false);
   };
+
+  const imageCount = (project?.media.images.length ?? 0) + uploadedUrls.length;
 
   return (
     <SlideOverDrawer
@@ -145,13 +178,23 @@ export function ProjectFormDrawer({
       description={`${division === "web" ? "Web Development" : "ERP / POS Systems"} project details`}
       footer={
         <>
-          <Button variant="ghost" size="sm" onClick={onClose}>
+          <Button variant="ghost" size="sm" onClick={onClose} disabled={saving}>
             Cancel
           </Button>
-          <Button variant="outline-pill" size="sm" onClick={() => submit(false)}>
+          <Button
+            variant="outline-pill"
+            size="sm"
+            disabled={saving || uploading}
+            onClick={() => void submit(false)}
+          >
             Save as Draft
           </Button>
-          <Button variant="primary-pill" size="sm" onClick={() => submit(true)}>
+          <Button
+            variant="primary-pill"
+            size="sm"
+            disabled={saving || uploading}
+            onClick={() => void submit(true)}
+          >
             Save &amp; Publish
           </Button>
         </>
@@ -177,7 +220,10 @@ export function ProjectFormDrawer({
               value={form.category}
               hasError={Boolean(errors.category)}
               onChange={(event) => update("category", event.target.value)}
-              options={categories.map((name) => ({ value: name, label: name }))}
+              options={categories.map((item) => ({
+                value: item.name,
+                label: item.name,
+              }))}
             />
           </FormField>
           {division === "erp_pos" && (
@@ -226,10 +272,26 @@ export function ProjectFormDrawer({
             Media &amp; proof of work
           </h3>
           <FileDropzone
-            label="Upload screenshots"
-            description="Add desktop or mobile mockups (image files)."
+            label={uploading ? "Uploading..." : "Upload screenshots"}
+            description={`Max 5 MB per image. ${imageCount} image(s) currently attached.`}
             multiple
+            onFiles={(files) => void uploadFiles(files)}
           />
+          {errors.images && (
+            <p className="text-xs text-danger-text">{errors.images}</p>
+          )}
+          {imageCount > 0 && (
+            <div className="flex flex-wrap gap-2">
+              {Array.from({ length: imageCount }, (_, index) => (
+                <span
+                  key={index}
+                  className="rounded-full bg-primary-tint px-3 py-1 font-mono text-[10px] text-primary"
+                >
+                  Image {index + 1}
+                </span>
+              ))}
+            </div>
+          )}
           <FormField id="project-video" label="Video clip link" error={errors.videoUrl}>
             <Input
               id="project-video"

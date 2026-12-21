@@ -1,9 +1,11 @@
 import { ContactForm } from "@/components/public/contact/ContactForm";
 import { DirectContact } from "@/components/public/contact/DirectContact";
 import { Badge } from "@/components/ui";
-import { mockPortfolioData } from "@/lib/mock-data";
+import { getGlobalSettings } from "@/lib/queries";
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const globalSettings = await getGlobalSettings();
+
   return (
     <section className="site-container flex flex-col gap-12 py-16 lg:py-24">
       <div className="flex max-w-3xl flex-col gap-4">
@@ -18,7 +20,7 @@ export default function ContactPage() {
       </div>
 
       <div className="grid gap-10 lg:grid-cols-[42%_58%] lg:gap-14">
-        <DirectContact socialLinks={mockPortfolioData.globalSettings.socialLinks} />
+        <DirectContact socialLinks={globalSettings.socialLinks} />
         <ContactForm />
       </div>
     </section>

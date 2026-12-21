@@ -1,40 +1,93 @@
 "use client";
 
-import { mockPortfolioData } from "@/lib/mock-data";
+import {
+  getAdminBootstrapAction,
+  signInAction as signInServerAction,
+  signOutAction as signOutServerAction,
+  type ActionResult,
+} from "@/app/admin/actions";
+import { emptyPortfolioData } from "@/lib/empty-data";
 import type { PortfolioData } from "@/types/portfolio";
+import { useRouter } from "next/navigation";
 import {
   createContext,
+  useCallback,
   useContext,
+  useEffect,
   useState,
-  type Dispatch,
   type ReactNode,
-  type SetStateAction,
 } from "react";
 
 interface AdminDataContextValue {
   data: PortfolioData;
-  setData: Dispatch<SetStateAction<PortfolioData>>;
-  isAuthenticated: boolean;
-  signIn: () => void;
-  signOut: () => void;
+  user: { email: string } | null;
+  status: "loading" | "ready";
+  error: string;
+  refresh: () => Promise<void>;
+  signIn: (email: string, password: string) => Promise<ActionResult>;
+  signOut: () => Promise<void>;
 }
 
 const AdminDataContext = createContext<AdminDataContextValue | null>(null);
 
-/** UI-only state for Phase 3 — replaced by Supabase queries in Phase 4. */
 export function AdminDataProvider({ children }: { children: ReactNode }) {
-  const [data, setData] = useState<PortfolioData>(mockPortfolioData);
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const router = useRouter();
+  const [data, setData] = useState<PortfolioData>(emptyPortfolioData);
+  const [user, setUser] = useState<{ email: string } | null>(null);
+  const [status, setStatus] = useState<"loading" | "ready">("loading");
+  const [error, setError] = useState("");
+
+  const load = useCallback(async () => {
+    try {
+      const boot = await getAdminBootstrapAction();
+      setData({
+        globalSettings: boot.globalSettings,
+        categories: boot.categories,
+        projects: boot.projects,
+      });
+      setUser(boot.user);
+    } catch {
+      setError("Could not load data from Supabase.");
+    }
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+    void load().finally(() => {
+      if (active) setStatus("ready");
+    });
+    return () => {
+      active = false;
+    };
+  }, [load]);
+
+  const refresh = useCallback(async () => {
+    await load();
+    router.refresh();
+  }, [load, router]);
+
+  const signIn = useCallback(
+    async (email: string, password: string) => {
+      const result = await signInServerAction(email, password);
+      if (result.ok) {
+        await load();
+        router.refresh();
+      }
+      return result;
+    },
+    [load, router]
+  );
+
+  const signOut = useCallback(async () => {
+    await signOutServerAction();
+    setUser(null);
+    router.replace("/admin/login");
+    router.refresh();
+  }, [router]);
 
   return (
     <AdminDataContext.Provider
-      value={{
-        data,
-        setData,
-        isAuthenticated,
-        signIn: () => setIsAuthenticated(true),
-        signOut: () => setIsAuthenticated(false),
-      }}
+      value={{ data, user, status, error, refresh, signIn, signOut }}
     >
       {children}
     </AdminDataContext.Provider>

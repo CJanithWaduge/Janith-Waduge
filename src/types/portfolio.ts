@@ -46,6 +46,8 @@ export interface ProjectMedia {
 export interface Project {
   id: string;
   division: Division;
+  /** Database foreign key to categories.id (used by admin mutations). */
+  categoryId: string;
   category: string;
   name: string;
   companyName: string;

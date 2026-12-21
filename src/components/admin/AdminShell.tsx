@@ -82,17 +82,18 @@ function NavList({ onNavigate }: { onNavigate?: () => void }) {
 export function AdminShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
-  const { isAuthenticated, signOut } = useAdminData();
+  const { user, status, signOut } = useAdminData();
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    if (!isAuthenticated && pathname !== "/admin/login") {
+    if (status !== "ready") return;
+    if (!user && pathname !== "/admin/login") {
       router.replace("/admin/login");
     }
-  }, [isAuthenticated, pathname, router]);
+  }, [status, user, pathname, router]);
 
   if (pathname === "/admin/login") return <>{children}</>;
-  if (!isAuthenticated) return null;
+  if (status !== "ready" || !user) return null;
 
   const current = navItems.find((item) => item.href === pathname) ?? navItems[0];
 
@@ -109,7 +110,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
           <Button href="/" variant="ghost" size="sm" showArrow>
             View Live Site
           </Button>
-          <Button variant="ghost" size="sm" onClick={signOut}>
+          <Button variant="ghost" size="sm" onClick={() => void signOut()}>
             <LogOut className="h-4 w-4" aria-hidden="true" />
             Sign out
           </Button>

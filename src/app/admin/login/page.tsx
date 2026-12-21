@@ -1,11 +1,11 @@
 "use client";
 
+import { useAdminData } from "@/components/admin/AdminDataProvider";
 import { Logo } from "@/components/layout/Logo";
 import { Button, FormField, Input, Panel } from "@/components/ui";
-import { useAdminData } from "@/components/admin/AdminDataProvider";
-import { z } from "zod";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
+import { z } from "zod";
 
 const loginSchema = z.object({
   email: z.string().trim().email("Enter a valid email address."),
@@ -17,8 +17,9 @@ export default function AdminLoginPage() {
   const router = useRouter();
   const [values, setValues] = useState({ email: "", password: "" });
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [isLoading, setIsLoading] = useState(false);
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const result = loginSchema.safeParse(values);
     if (!result.success) {
@@ -30,9 +31,18 @@ export default function AdminLoginPage() {
       setErrors(fieldErrors);
       return;
     }
+
     setErrors({});
-    signIn();
-    router.push("/admin");
+    setIsLoading(true);
+    const signInResult = await signIn(result.data.email, result.data.password);
+    setIsLoading(false);
+
+    if (signInResult.ok) {
+      router.replace("/admin");
+      router.refresh();
+    } else {
+      setErrors({ form: signInResult.error });
+    }
   };
 
   return (
@@ -45,7 +55,11 @@ export default function AdminLoginPage() {
           </p>
         </div>
 
-        <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
+        <form
+          onSubmit={(event) => void handleSubmit(event)}
+          noValidate
+          className="flex flex-col gap-5"
+        >
           <FormField id="login-email" label="Email" required error={errors.email}>
             <Input
               id="login-email"
@@ -69,7 +83,7 @@ export default function AdminLoginPage() {
               id="login-password"
               type="password"
               autoComplete="current-password"
-              placeholder="At least 6 characters"
+              placeholder="Your Supabase password"
               value={values.password}
               hasError={Boolean(errors.password)}
               onChange={(event) =>
@@ -80,11 +94,26 @@ export default function AdminLoginPage() {
               }
             />
           </FormField>
-          <Button type="submit" variant="primary-pill" size="lg" fullWidth showArrow>
+          {errors.form && (
+            <p
+              role="alert"
+              className="rounded-card border border-danger-text/30 bg-danger-bg p-3 text-xs text-danger-text"
+            >
+              {errors.form}
+            </p>
+          )}
+          <Button
+            type="submit"
+            variant="primary-pill"
+            size="lg"
+            fullWidth
+            showArrow
+            isLoading={isLoading}
+          >
             Sign in
           </Button>
           <p className="text-center text-xs text-text-muted">
-            Demo UI: any valid email and a 6+ character password.
+            Use the single admin user created in Supabase Auth.
           </p>
         </form>
       </Panel>

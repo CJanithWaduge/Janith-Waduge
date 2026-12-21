@@ -32,19 +32,24 @@ A fast, minimal, responsive **Public Portfolio Website** (`Home`, `Projects`, `A
 
 ```text
 portfolio/
+├── supabase/
+│   ├── migrations/
+│   │   └── 001_initial_schema.sql    # Tables, RLS, indexes, storage buckets
+│   └── seed.sql                      # Singleton settings + initial categories
 ├── Architect/                        # Specs & design.md documents
 ├── UI/                               # Stitch UI references
 ├── src/
 │   ├── app/
-│   │   ├── (public)/                 # Public portfolio routes
+│   │   ├── (public)/                 # Public portfolio routes (live Supabase reads)
 │   │   │   ├── layout.tsx            # Navbar + Footer shell
 │   │   │   ├── page.tsx              # Home (/)
 │   │   │   ├── projects/page.tsx     # Projects (/projects)
 │   │   │   ├── about/page.tsx        # About Me (/about)
 │   │   │   └── contact/page.tsx      # Contact Me (/contact)
-│   │   ├── admin/                    # Admin Panel routes (UI-only until Phase 4)
+│   │   ├── admin/                    # Protected admin routes
+│   │   │   ├── actions.ts            # Server Actions: auth, CRUD, uploads, revalidation
 │   │   │   ├── layout.tsx            # AdminDataProvider + AdminShell
-│   │   │   ├── login/page.tsx        # Mock sign-in (/admin/login)
+│   │   │   ├── login/page.tsx        # supabase.auth.signInWithPassword
 │   │   │   ├── page.tsx              # Overview dashboard (/admin)
 │   │   │   ├── home/page.tsx         # Home controls (/admin/home)
 │   │   │   ├── projects/page.tsx     # Projects CRUD (/admin/projects)
@@ -65,9 +70,18 @@ portfolio/
 │   │   └── ui/                       # Badge, Button, EmptyState, FileDropzone,
 │   │                                 # FormControls, Modal, Panel, SlideOverDrawer, Toast
 │   ├── lib/
+│   │   ├── supabase/
+│   │   │   ├── browser.ts            # createBrowserClient
+│   │   │   ├── server.ts             # createServerClient + cookies()
+│   │   │   ├── middleware.ts         # Session refresh helper
+│   │   │   ├── config.ts             # Env + placeholder detection
+│   │   │   └── storage.ts            # Storage upload/remove helpers
 │   │   ├── site-config.ts            # Central brand & contact config
+│   │   ├── queries.ts                # Typed server-side Supabase reads
 │   │   ├── validators.ts             # Zod schemas (https:// URL & forms)
-│   │   └── mock-data.ts              # Temporary UI-first data (Phases 2–3)
+│   │   ├── empty-data.ts             # Safe fallbacks for unconfigured Supabase
+│   │   └── mock-data.ts              # Legacy UI reference data
+│   ├── middleware.ts                 # /admin/* session refresh + auth guard
 │   └── types/
 │       └── portfolio.ts              # Shared TypeScript interfaces
 ├── .env.example
@@ -103,6 +117,25 @@ portfolio/
    npm run lint
    npm run build
    ```
+
+---
+
+## Supabase One-Time Setup (Phase 4)
+
+1. Create a Supabase project (or start a local instance with the Supabase CLI).
+2. In the **SQL Editor**, run `supabase/migrations/001_initial_schema.sql`, then `supabase/seed.sql`. This creates the three tables, the featured-slot guard, RLS policies, and the public `profile` / `projects` storage buckets.
+3. In **Authentication → Providers → Email**, **disable public signups** (confirmations can stay enabled) so only the owner can log in.
+4. In **Authentication → Users**, add **one** admin user with an email and password — this is the single owner account for `/admin`.
+5. Fill `.env.local` with the real project URL and anon key from **Project Settings → API**:
+   ```env
+   NEXT_PUBLIC_SUPABASE_URL=https://<your-project-ref>.supabase.co
+   NEXT_PUBLIC_SUPABASE_ANON_KEY=<anon-key>
+   NEXT_PUBLIC_WEB3FORMS_KEY=<web3forms-access-key>
+   ```
+   Never use a `service_role` key in client code or commit `.env.local`.
+6. Restart `npm run dev`, sign in at `/admin/login`, and smoke-test profile upload, social sync, category CRUD, project CRUD/draft hiding, and featured slot swapping.
+
+> The app detects placeholder credentials and serves safe empty states instead of failing the build, so local checks pass before Supabase is configured.
 
 ---
 
@@ -142,6 +175,13 @@ portfolio/
 - Social Links centralises X/GitHub/LinkedIn plus extensible extra links with `https://` validation and a floating unsaved-changes bar.
 - All screens share an in-memory `AdminDataProvider` seeded from `mock-data.ts`, so edits are consistent across admin pages before Supabase wiring.
 - Verified with `npm run type-check`, `npm run lint`, and `npm run build` — all passing with zero errors; all 11 routes prerender successfully.
+
+### Phase 4 — Backend Integration (Supabase) ✅ (`2026-12-21`)
+- Added `supabase/migrations/001_initial_schema.sql` with the three tables, singleton/settings constraints, the partial unique Featured Slot Guard, `updated_at` triggers, RLS policies, and public `profile` / `projects` buckets; added idempotent `supabase/seed.sql`.
+- Added Supabase clients (`src/lib/supabase/browser.ts`, `server.ts`, `middleware.ts`, `config.ts`, `storage.ts`) and `src/middleware.ts` to refresh sessions and protect `/admin/*` while leaving `/admin/login` public.
+- Replaced mock auth with real `supabase.auth.signInWithPassword` / `signOut`, and added `src/lib/queries.ts` plus `src/app/admin/actions.ts` — authenticated, Zod-validated Server Actions for every settings, social, category, project, featured-slot, and storage mutation, each revalidating `/`, `/projects`, `/contact`, and `/admin`.
+- Public routes now read published/visible Supabase data and degrade to clean empty states with placeholder env values; admin pages hydrate from server data and persist through Server Actions.
+- Verified with `npm run type-check`, `npm run lint`, and `npm run build` — all passing with zero errors; middleware compiled and all 11 routes prerendered.
 
 ---
 

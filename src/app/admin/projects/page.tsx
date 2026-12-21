@@ -1,7 +1,14 @@
 "use client";
 
-import { ProjectFormDrawer } from "@/components/admin/ProjectFormDrawer";
+import {
+  createProjectAction,
+  deleteProjectAction,
+  reorderProjectsAction,
+  updateProjectAction,
+  type ActionResult,
+} from "@/app/admin/actions";
 import { useAdminData } from "@/components/admin/AdminDataProvider";
+import { ProjectFormDrawer } from "@/components/admin/ProjectFormDrawer";
 import { divisionLabels } from "@/components/public/project-utils";
 import {
   Badge,
@@ -11,6 +18,7 @@ import {
   Panel,
   Select,
 } from "@/components/ui";
+import type { ProjectFormInput } from "@/lib/validators";
 import type { Division, Project } from "@/types/portfolio";
 import {
   ArrowDown,
@@ -27,7 +35,7 @@ import { useState } from "react";
 type StatusFilter = "all" | "published" | "draft";
 
 export default function AdminProjectsPage() {
-  const { data, setData } = useAdminData();
+  const { data, refresh, error: loadError } = useAdminData();
   const [division, setDivision] = useState<Division>("web");
   const [category, setCategory] = useState("all");
   const [status, setStatus] = useState<StatusFilter>("all");
@@ -35,17 +43,35 @@ export default function AdminProjectsPage() {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [editing, setEditing] = useState<Project | null>(null);
   const [deleting, setDeleting] = useState<Project | null>(null);
+  const [error, setError] = useState("");
 
-  const categories = data.categories[division]
+  const message = error || loadError;
+
+  const run = async (action: () => Promise<ActionResult>) => {
+    const result = await action();
+    if (!result.ok) {
+      setError(result.error);
+      return false;
+    }
+    setError("");
+    await refresh();
+    return true;
+  };
+
+  const categoryItems = data.categories[division]
     .filter((item) => item.visible)
-    .sort((a, b) => a.order - b.order)
-    .map((item) => item.name);
+    .sort((a, b) => a.order - b.order);
+  const categories = categoryItems.map((item) => item.name);
 
   const visibleProjects = data.projects
     .filter((project) => project.division === division)
     .filter((project) => (category === "all" ? true : project.category === category))
     .filter((project) =>
-      status === "all" ? true : status === "published" ? project.published : !project.published
+      status === "all"
+        ? true
+        : status === "published"
+          ? project.published
+          : !project.published
     )
     .filter((project) => {
       const term = search.trim().toLowerCase();
@@ -64,30 +90,38 @@ export default function AdminProjectsPage() {
     const index = siblings.findIndex((item) => item.id === project.id);
     const target = siblings[index + direction];
     if (!target) return;
-    setData((current) => ({
-      ...current,
-      projects: current.projects.map((item) => {
-        if (item.id === project.id) return { ...item, order: target.order };
-        if (item.id === target.id) return { ...item, order: project.order };
-        return item;
-      }),
-    }));
+    void run(() =>
+      reorderProjectsAction([
+        { id: project.id, order: target.order },
+        { id: target.id, order: project.order },
+      ])
+    );
   };
 
-  const handleSave = (project: Project) => {
-    setData((current) => ({
-      ...current,
-      projects: current.projects.some((item) => item.id === project.id)
-        ? current.projects.map((item) => (item.id === project.id ? project : item))
-        : [...current.projects, project],
-    }));
+  const handleSave = async (input: ProjectFormInput & { categoryId: string }) => {
+    const result = editing
+      ? await updateProjectAction(editing.id, input)
+      : await createProjectAction(input);
+    if (!result.ok) {
+      setError(result.error);
+      return;
+    }
+    setError("");
     setDrawerOpen(false);
     setEditing(null);
+    await refresh();
   };
 
-  const openCreate = () => {
-    setEditing(null);
-    setDrawerOpen(true);
+  const confirmDelete = async () => {
+    if (!deleting) return;
+    const result = await deleteProjectAction(deleting.id);
+    if (!result.ok) {
+      setError(result.error);
+      return;
+    }
+    setError("");
+    setDeleting(null);
+    await refresh();
   };
 
   return (
@@ -101,6 +135,15 @@ export default function AdminProjectsPage() {
           fields.
         </p>
       </div>
+
+      {message && (
+        <p
+          role="alert"
+          className="rounded-card border border-danger-text/30 bg-danger-bg p-3 text-sm text-danger-text"
+        >
+          {message}
+        </p>
+      )}
 
       <div
         role="tablist"
@@ -185,7 +228,14 @@ export default function AdminProjectsPage() {
             ]}
           />
         </div>
-        <Button variant="primary-pill" size="md" onClick={openCreate}>
+        <Button
+          variant="primary-pill"
+          size="md"
+          onClick={() => {
+            setEditing(null);
+            setDrawerOpen(true);
+          }}
+        >
           <Plus className="h-4 w-4" aria-hidden="true" />
           New Project
         </Button>
@@ -217,21 +267,14 @@ export default function AdminProjectsPage() {
               </div>
 
               <p className="truncate text-sm text-text-muted">
-                {division === "erp_pos"
-                  ? project.companyName || "—"
-                  : "—"}
+                {division === "erp_pos" ? project.companyName || "—" : "—"}
               </p>
 
               <div className="flex flex-wrap items-center gap-2">
                 {project.featuredHomeSlot && (
-                  <Badge variant="slot">
-                    Slot {project.featuredHomeSlot}
-                  </Badge>
+                  <Badge variant="slot">Slot {project.featuredHomeSlot}</Badge>
                 )}
-                <Badge
-                  variant={project.published ? "published" : "draft"}
-                  dot
-                >
+                <Badge variant={project.published ? "published" : "draft"} dot>
                   {project.published ? "Published" : "Draft"}
                 </Badge>
                 <span className="font-mono text-xs text-text-muted">
@@ -296,26 +339,16 @@ export default function AdminProjectsPage() {
           setEditing(null);
         }}
         division={division}
-        categories={categories}
+        categories={categoryItems}
         project={editing}
         projects={data.projects}
-        onSave={handleSave}
+        onSave={(input) => void handleSave(input)}
       />
 
       <ConfirmDialog
         open={Boolean(deleting)}
         onClose={() => setDeleting(null)}
-        onConfirm={() => {
-          if (deleting) {
-            setData((current) => ({
-              ...current,
-              projects: current.projects.filter(
-                (item) => item.id !== deleting.id
-              ),
-            }));
-          }
-          setDeleting(null);
-        }}
+        onConfirm={() => void confirmDelete()}
         title="Delete project?"
         description={`“${deleting?.name ?? ""}” will be removed from the workspace and the public site.`}
         confirmLabel="Delete project"

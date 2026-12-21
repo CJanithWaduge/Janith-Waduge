@@ -1,5 +1,6 @@
 "use client";
 
+import { updateSocialLinksAction } from "@/app/admin/actions";
 import { useAdminData } from "@/components/admin/AdminDataProvider";
 import { XIcon } from "@/components/layout/SocialIcons";
 import { Button, Input, Panel, ToggleSwitch } from "@/components/ui";
@@ -33,7 +34,8 @@ const baseLinks: Array<{ key: BaseKey; label: string; icon: ReactNode }> = [
 ];
 
 export default function AdminSocialsPage() {
-  const { data, setData } = useAdminData();
+  const { data, refresh, error: loadError } = useAdminData();
+  const [saveError, setSaveError] = useState("");
   const saved = data.globalSettings.socialLinks;
   const [draft, setDraft] = useState<SocialLinks>(saved);
   const [enabled, setEnabled] = useState<Record<BaseKey, boolean>>({
@@ -69,7 +71,7 @@ export default function AdminSocialsPage() {
     });
   };
 
-  const save = () => {
+  const save = async () => {
     if (hasErrors) return;
     const next: SocialLinks = {
       x: enabled.x ? draft.x : "",
@@ -77,10 +79,13 @@ export default function AdminSocialsPage() {
       linkedin: enabled.linkedin ? draft.linkedin : "",
       extra: draft.extra,
     };
-    setData((current) => ({
-      ...current,
-      globalSettings: { ...current.globalSettings, socialLinks: next },
-    }));
+    const result = await updateSocialLinksAction(next);
+    if (!result.ok) {
+      setSaveError(result.error);
+      return;
+    }
+    setSaveError("");
+    await refresh();
     setDraft(next);
     setEnabled({
       x: Boolean(next.x),
@@ -137,6 +142,15 @@ export default function AdminSocialsPage() {
           across the whole site.
         </p>
       </div>
+
+      {(saveError || loadError) && (
+        <p
+          role="alert"
+          className="mx-auto w-full max-w-3xl rounded-card border border-danger-text/30 bg-danger-bg p-3 text-sm text-danger-text"
+        >
+          {saveError || loadError}
+        </p>
+      )}
 
       <Panel padding="lg" className="mx-auto flex w-full max-w-3xl flex-col gap-4">
         {baseLinks.map((link) => (
@@ -282,7 +296,7 @@ export default function AdminSocialsPage() {
             variant="primary-pill"
             size="sm"
             disabled={hasErrors}
-            onClick={save}
+            onClick={() => void save()}
           >
             Save Changes
           </Button>

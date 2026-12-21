@@ -41,6 +41,7 @@ export const mockPortfolioData: PortfolioData = {
     {
       id: "proj-web-1",
       division: "web",
+      categoryId: "",
       category: "Tech-related",
       name: "Electrical Engineering Company Website",
       companyName: "",
@@ -60,6 +61,7 @@ export const mockPortfolioData: PortfolioData = {
     {
       id: "proj-web-2",
       division: "web",
+      categoryId: "",
       category: "Hotel-related",
       name: "Boutique Hotel Booking Website",
       companyName: "",
@@ -75,6 +77,7 @@ export const mockPortfolioData: PortfolioData = {
     {
       id: "proj-web-3",
       division: "web",
+      categoryId: "",
       category: "Travel Agencies",
       name: "Travel Agency Landing Page",
       companyName: "",
@@ -90,6 +93,7 @@ export const mockPortfolioData: PortfolioData = {
     {
       id: "proj-web-4",
       division: "web",
+      categoryId: "",
       category: "Transport Agencies",
       name: "Transport Fleet Booking Portal",
       companyName: "",
@@ -105,6 +109,7 @@ export const mockPortfolioData: PortfolioData = {
     {
       id: "proj-web-5",
       division: "web",
+      categoryId: "",
       category: "Online Business",
       name: "Online Retail Storefront",
       companyName: "",
@@ -120,6 +125,7 @@ export const mockPortfolioData: PortfolioData = {
     {
       id: "proj-web-6",
       division: "web",
+      categoryId: "",
       category: "Tech-related",
       name: "SaaS Product Marketing Site",
       companyName: "",
@@ -135,6 +141,7 @@ export const mockPortfolioData: PortfolioData = {
     {
       id: "proj-erp-1",
       division: "erp_pos",
+      categoryId: "",
       category: "Manufacturing & Inventory",
       name: "Incense Management Agency ERP System",
       companyName: "Sample Incense Management Agency",
@@ -154,6 +161,7 @@ export const mockPortfolioData: PortfolioData = {
     {
       id: "proj-erp-2",
       division: "erp_pos",
+      categoryId: "",
       category: "Retail POS",
       name: "Retail POS for a Grocery Chain",
       companyName: "Sample Grocery Group",
@@ -169,6 +177,7 @@ export const mockPortfolioData: PortfolioData = {
     {
       id: "proj-erp-3",
       division: "erp_pos",
+      categoryId: "",
       category: "Manufacturing & Inventory",
       name: "Inventory Dashboard for an Electrical Distributor",
       companyName: "Sample Electrical Distributor",
@@ -184,6 +193,7 @@ export const mockPortfolioData: PortfolioData = {
     {
       id: "proj-erp-4",
       division: "erp_pos",
+      categoryId: "",
       category: "Retail POS",
       name: "Multi-Outlet POS Rollout",
       companyName: "Sample Retail Partner",

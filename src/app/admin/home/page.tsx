@@ -1,5 +1,13 @@
 "use client";
 
+import {
+  assignFeaturedSlotAction,
+  clearFeaturedSlotsAction,
+  updateGlobalSettingsAction,
+  updateProjectAction,
+  uploadProfileImageAction,
+  type ActionResult,
+} from "@/app/admin/actions";
 import { useAdminData } from "@/components/admin/AdminDataProvider";
 import {
   Badge,
@@ -17,11 +25,48 @@ import { UserRound } from "lucide-react";
 import { useState } from "react";
 
 export default function AdminHomeControlsPage() {
-  const { data, setData } = useAdminData();
+  const { data, refresh, error: loadError } = useAdminData();
   const { globalSettings } = data;
   const [altDraft, setAltDraft] = useState(globalSettings.profileImageAlt);
   const [altSaved, setAltSaved] = useState(false);
   const [actionErrors, setActionErrors] = useState<Record<string, string>>({});
+  const [error, setError] = useState("");
+
+  const message = error || loadError;
+
+  const run = async (action: () => Promise<ActionResult>) => {
+    const result = await action();
+    if (!result.ok) {
+      setError(result.error);
+      return false;
+    }
+    setError("");
+    await refresh();
+    return true;
+  };
+
+  const updateSettings = (patch: Parameters<typeof updateGlobalSettingsAction>[0]) =>
+    run(() => updateGlobalSettingsAction(patch));
+
+  const patchProject = (project: Project, patch: Partial<Project>) => {
+    const next = { ...project, ...patch };
+    return run(() =>
+      updateProjectAction(next.id, {
+        division: next.division,
+        category: next.category,
+        categoryId: next.categoryId,
+        name: next.name,
+        companyName: next.companyName,
+        ceoNames: next.ceoNames,
+        description: next.description,
+        media: next.media,
+        liveDemoUrl: next.liveDemoUrl,
+        featuredHomeSlot: next.featuredHomeSlot,
+        published: next.published,
+        order: next.order,
+      })
+    );
+  };
 
   const publishedProjects = data.projects.filter((project) => project.published);
   const featuredCount = data.projects.filter(
@@ -29,47 +74,13 @@ export default function AdminHomeControlsPage() {
   ).length;
   const publishedCount = publishedProjects.length;
 
-  const updateSettings = (patch: Partial<typeof globalSettings>) => {
-    setData((current) => ({
-      ...current,
-      globalSettings: { ...current.globalSettings, ...patch },
-    }));
-  };
-
-  const updateProject = (id: string, patch: Partial<Project>) => {
-    setData((current) => ({
-      ...current,
-      projects: current.projects.map((project) =>
-        project.id === id ? { ...project, ...patch } : project
-      ),
-    }));
-  };
-
   const assignSlot = (slot: 1 | 2, id: string) => {
-    setData((current) => ({
-      ...current,
-      projects: current.projects.map((project) => {
-        if (project.id === id) return { ...project, featuredHomeSlot: slot };
-        if (project.featuredHomeSlot === slot) {
-          return { ...project, featuredHomeSlot: null };
-        }
-        return project;
-      }),
-    }));
-  };
-
-  const clearExtraSlots = () => {
-    let seen = 0;
-    setData((current) => ({
-      ...current,
-      projects: current.projects.map((project) => {
-        if (project.featuredHomeSlot === null) return project;
-        seen += 1;
-        return seen <= 2
-          ? project
-          : { ...project, featuredHomeSlot: null };
-      }),
-    }));
+    if (!id) {
+      const current = data.projects.find((item) => item.featuredHomeSlot === slot);
+      if (current) void run(() => assignFeaturedSlotAction(current.id, null));
+      return;
+    }
+    void run(() => assignFeaturedSlotAction(id, slot));
   };
 
   const setActionLink = (project: Project, value: string) => {
@@ -82,7 +93,7 @@ export default function AdminHomeControlsPage() {
       return;
     }
     setActionErrors((current) => ({ ...current, [project.id]: "" }));
-    updateProject(project.id, {
+    void patchProject(project, {
       liveDemoUrl: value,
       media: { ...project.media, galleryUrl: "", videoUrl: "" },
     });
@@ -98,6 +109,15 @@ export default function AdminHomeControlsPage() {
           Changes here drive the public hero and featured work slots.
         </p>
       </div>
+
+      {message && (
+        <p
+          role="alert"
+          className="rounded-card border border-danger-text/30 bg-danger-bg p-3 text-sm text-danger-text"
+        >
+          {message}
+        </p>
+      )}
 
       <Panel padding="lg" className="grid gap-8 md:grid-cols-2">
         <div className="flex flex-col gap-4">
@@ -133,10 +153,12 @@ export default function AdminHomeControlsPage() {
         <div className="flex flex-col gap-5">
           <FileDropzone
             label="Upload profile image"
-            description="Portrait crops work best at a 4:5 ratio."
-            onFiles={(files) =>
-              updateSettings({ profileImageUrl: URL.createObjectURL(files[0]) })
-            }
+            description="Portrait crops work best at a 4:5 ratio (max 5 MB)."
+            onFiles={(files) => {
+              const formData = new FormData();
+              formData.append("file", files[0]);
+              void run(() => uploadProfileImageAction(formData));
+            }}
           />
           <FormField
             id="profile-alt"
@@ -157,8 +179,9 @@ export default function AdminHomeControlsPage() {
             variant="outline-pill"
             size="sm"
             onClick={() => {
-              updateSettings({ profileImageAlt: altDraft });
-              setAltSaved(true);
+              void updateSettings({ profileImageAlt: altDraft }).then((ok) => {
+                if (ok) setAltSaved(true);
+              });
             }}
           >
             Save image details
@@ -182,7 +205,11 @@ export default function AdminHomeControlsPage() {
               can appear on Home.
             </p>
           </div>
-          <Button variant="outline-pill" size="sm" onClick={clearExtraSlots}>
+          <Button
+            variant="outline-pill"
+            size="sm"
+            onClick={() => void run(() => clearFeaturedSlotsAction())}
+          >
             Clear extra slots
           </Button>
         </div>
@@ -246,9 +273,8 @@ export default function AdminHomeControlsPage() {
                     disabled={!project}
                     placeholder="Concise, business-focused summary"
                     onChange={(event) =>
-                      project && updateProject(project.id, {
-                        description: event.target.value,
-                      })
+                      project &&
+                      void patchProject(project, { description: event.target.value })
                     }
                   />
                 </FormField>
@@ -287,7 +313,7 @@ export default function AdminHomeControlsPage() {
         <ToggleSwitch
           checked={globalSettings.meterAutoSync}
           label="Auto-sync with published count"
-          onChange={(checked) => updateSettings({ meterAutoSync: checked })}
+          onChange={(checked) => void updateSettings({ meterAutoSync: checked })}
         />
         {globalSettings.meterAutoSync ? (
           <p className="font-mono text-3xl font-semibold text-primary tabular-nums">
@@ -301,7 +327,7 @@ export default function AdminHomeControlsPage() {
               min={0}
               value={globalSettings.completedProjectsMeter}
               onChange={(event) =>
-                updateSettings({
+                void updateSettings({
                   completedProjectsMeter: Number(event.target.value) || 0,
                 })
               }

@@ -1,5 +1,12 @@
 "use client";
 
+import {
+  createCategoryAction,
+  deleteCategoryAction,
+  reorderCategoriesAction,
+  updateCategoryAction,
+  type ActionResult,
+} from "@/app/admin/actions";
 import { useAdminData } from "@/components/admin/AdminDataProvider";
 import { divisionLabels } from "@/components/public/project-utils";
 import {
@@ -16,106 +23,87 @@ import { ArrowDown, ArrowUp, GripVertical, Plus, Trash2 } from "lucide-react";
 import { useState } from "react";
 
 export default function AdminCategoriesPage() {
-  const { data, setData } = useAdminData();
+  const { data, refresh, error: loadError } = useAdminData();
   const [division, setDivision] = useState<Division>("web");
   const [newName, setNewName] = useState("");
+  const [renameDrafts, setRenameDrafts] = useState<Record<string, string>>({});
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const [reassignTo, setReassignTo] = useState("");
+  const [error, setError] = useState("");
+
+  const message = error || loadError;
+
+  const run = async (action: () => Promise<ActionResult>) => {
+    const result = await action();
+    if (!result.ok) {
+      setError(result.error);
+      return false;
+    }
+    setError("");
+    await refresh();
+    return true;
+  };
 
   const categories = [...data.categories[division]].sort(
     (a, b) => a.order - b.order
   );
   const deleting = categories.find((item) => item.id === deletingId) ?? null;
   const linkedProjects = deleting
-    ? data.projects.filter((project) => project.category === deleting.name)
+    ? data.projects.filter((project) => project.categoryId === deleting.id)
     : [];
   const reassignmentOptions = categories.filter(
     (item) => item.id !== deletingId
   );
 
-  const updateCategories = (
-    updater: (items: typeof data.categories) => typeof data.categories
-  ) => {
-    setData((current) => ({
-      ...current,
-      categories: updater(current.categories),
-    }));
-  };
-
-  const updateDivisionCategories = (
-    updater: (items: (typeof data.categories)["web"]) => (typeof data.categories)["web"]
-  ) => {
-    updateCategories((current) => ({
-      ...current,
-      [division]: updater(current[division]),
-    }));
-  };
-
-  const addCategory = () => {
+  const addCategory = async () => {
     const name = newName.trim();
     if (!name) return;
-    updateDivisionCategories((items) => [
-      ...items,
-      {
-        id: `${division}-${crypto.randomUUID()}`,
-        division,
-        name,
-        order: items.length + 1,
-        visible: true,
-      },
-    ]);
-    setNewName("");
+    const ok = await run(() => createCategoryAction({ division, name }));
+    if (ok) setNewName("");
   };
 
-  const rename = (id: string, name: string) => {
-    updateDivisionCategories((items) =>
-      items.map((item) => (item.id === id ? { ...item, name } : item))
-    );
+  const commitRename = (id: string, original: string) => {
+    const draft = (renameDrafts[id] ?? original).trim();
+    setRenameDrafts((current) => ({ ...current, [id]: draft }));
+    if (!draft || draft === original) return;
+    void run(() => updateCategoryAction({ id, name: draft }));
   };
 
   const toggleVisible = (id: string, visible: boolean) => {
-    updateDivisionCategories((items) =>
-      items.map((item) => (item.id === id ? { ...item, visible } : item))
-    );
+    void run(() => updateCategoryAction({ id, visible }));
   };
 
   const move = (id: string, direction: -1 | 1) => {
     const index = categories.findIndex((item) => item.id === id);
     const target = categories[index + direction];
     if (!target) return;
-    updateDivisionCategories((items) =>
-      items.map((item) => {
-        if (item.id === id) return { ...item, order: target.order };
-        if (item.id === target.id) {
-          const current = categories.find((entry) => entry.id === id);
-          return { ...item, order: current?.order ?? item.order };
-        }
-        return item;
-      })
+    const reordered = [...categories];
+    [reordered[index], reordered[index + direction]] = [
+      reordered[index + direction],
+      reordered[index],
+    ];
+    void run(() =>
+      reorderCategoriesAction(
+        division,
+        reordered.map((item) => item.id)
+      )
     );
   };
 
-  const confirmDelete = () => {
+  const confirmDelete = async () => {
     if (!deleting) return;
-    const targetName = reassignmentOptions.find(
-      (item) => item.id === reassignTo
-    )?.name;
-    setData((current) => ({
-      ...current,
-      categories: {
-        ...current.categories,
-        [division]: current.categories[division]
-          .filter((item) => item.id !== deleting.id)
-          .map((item, index) => ({ ...item, order: index + 1 })),
-      },
-      projects: current.projects.map((project) =>
-        project.category === deleting.name && targetName
-          ? { ...project, category: targetName }
-          : project
-      ),
-    }));
+    const result = await deleteCategoryAction(
+      deleting.id,
+      reassignTo || undefined
+    );
+    if (!result.ok) {
+      setError(result.error);
+      return;
+    }
+    setError("");
     setDeletingId(null);
     setReassignTo("");
+    await refresh();
   };
 
   return (
@@ -128,6 +116,15 @@ export default function AdminCategoriesPage() {
           Categories power the public filter bar and stay separate per division.
         </p>
       </div>
+
+      {message && (
+        <p
+          role="alert"
+          className="rounded-card border border-danger-text/30 bg-danger-bg p-3 text-sm text-danger-text"
+        >
+          {message}
+        </p>
+      )}
 
       <div
         role="tablist"
@@ -165,10 +162,10 @@ export default function AdminCategoriesPage() {
             placeholder="e.g. Corporate Websites"
             value={newName}
             onChange={(event) => setNewName(event.target.value)}
-            onKeyDown={(event) => event.key === "Enter" && addCategory()}
+            onKeyDown={(event) => event.key === "Enter" && void addCategory()}
           />
         </div>
-        <Button variant="primary-pill" onClick={addCategory}>
+        <Button variant="primary-pill" onClick={() => void addCategory()}>
           <Plus className="h-4 w-4" aria-hidden="true" />
           Add Category
         </Button>
@@ -182,8 +179,9 @@ export default function AdminCategoriesPage() {
         ) : (
           categories.map((item) => {
             const count = data.projects.filter(
-              (project) => project.category === item.name
+              (project) => project.categoryId === item.id
             ).length;
+            const displayName = renameDrafts[item.id] ?? item.name;
             return (
               <div
                 key={item.id}
@@ -196,9 +194,15 @@ export default function AdminCategoriesPage() {
                   />
                   <Input
                     aria-label={`Rename ${item.name}`}
-                    value={item.name}
+                    value={displayName}
                     className="md:w-64"
-                    onChange={(event) => rename(item.id, event.target.value)}
+                    onChange={(event) =>
+                      setRenameDrafts((current) => ({
+                        ...current,
+                        [item.id]: event.target.value,
+                      }))
+                    }
+                    onBlur={() => commitRename(item.id, item.name)}
                   />
                   <Badge variant="mono-meter">{count} projects</Badge>
                 </div>
@@ -260,7 +264,7 @@ export default function AdminCategoriesPage() {
             >
               Cancel
             </Button>
-            <Button variant="primary-pill" size="sm" onClick={confirmDelete}>
+            <Button variant="primary-pill" size="sm" onClick={() => void confirmDelete()}>
               Delete category
             </Button>
           </>

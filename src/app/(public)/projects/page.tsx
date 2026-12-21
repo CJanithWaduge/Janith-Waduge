@@ -1,11 +1,11 @@
 import { ProjectsExplorer } from "@/components/public/projects/ProjectsExplorer";
-import { mockPortfolioData } from "@/lib/mock-data";
+import { getPublicCategories, getPublicProjects } from "@/lib/queries";
 
-export default function ProjectsPage() {
-  return (
-    <ProjectsExplorer
-      projects={mockPortfolioData.projects}
-      categories={mockPortfolioData.categories}
-    />
-  );
+export default async function ProjectsPage() {
+  const [projects, categories] = await Promise.all([
+    getPublicProjects(),
+    getPublicCategories(),
+  ]);
+
+  return <ProjectsExplorer projects={projects} categories={categories} />;
 }

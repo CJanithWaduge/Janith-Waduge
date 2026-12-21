@@ -30,9 +30,9 @@ export function Navbar() {
             <Link
               key={link.href}
               href={link.href}
-              className={`relative py-2 text-sm font-medium transition-colors duration-150 after:absolute after:inset-x-0 after:-bottom-px after:h-0.5 after:rounded-full after:bg-primary ${
+              className={`relative border-b-2 border-transparent py-2 text-sm font-medium transition-colors duration-150 ${
                 isActive(link.href)
-                  ? "text-primary after:content-['']"
+                  ? "border-primary text-primary"
                   : "text-text hover:text-primary"
               }`}
               aria-current={isActive(link.href) ? "page" : undefined}
